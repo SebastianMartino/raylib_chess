@@ -1,0 +1,173 @@
+/**
+ * @file theme.c
+ * @brief Board and UI color themes.
+ */
+#include "theme.h"
+
+static const Theme THEMES[] = {
+    {
+        .name = "Classic",
+        .window_bg = {28, 26, 24, 255},
+        .board_light = {222, 203, 175, 255},
+        .board_dark = {140, 108, 78, 255},
+        .panel_bg = {38, 36, 42, 255},
+        .panel_header = {52, 48, 58, 255},
+        .panel_accent = {218, 178, 92, 255},
+        .panel_border = {78, 72, 88, 255},
+        .panel_text = {245, 240, 230, 255},
+        .panel_text_dim = {160, 155, 170, 255},
+        .button = {58, 54, 68, 255},
+        .button_hover = {78, 72, 92, 255},
+        .button_active = {98, 88, 118, 255},
+        .select = {255, 230, 80, 130},
+        .last_move = {255, 210, 70, 110},
+        .check = {220, 50, 50, 150},
+        .legal_empty = {70, 170, 90, 210},
+        .legal_capture = {210, 70, 70, 210},
+        .hint_from = {120, 200, 255, 150},
+        .hint_to = {80, 255, 160, 170},
+        .white_fill = {245, 240, 220, 255},
+        .white_shade = {200, 185, 155, 255},
+        .black_fill = {58, 58, 68, 255},
+        .black_shade = {35, 35, 42, 255},
+        .outline = {30, 30, 30, 255},
+        .cursor_fill = {245, 240, 220, 255},
+        .cursor_outline = {30, 30, 30, 255},
+    },
+    {
+        .name = "Neon",
+        .window_bg = {10, 8, 18, 255},
+        .board_light = {32, 48, 62, 255},
+        .board_dark = {18, 22, 38, 255},
+        .panel_bg = {14, 12, 26, 255},
+        .panel_header = {22, 18, 40, 255},
+        .panel_accent = {0, 255, 220, 255},
+        .panel_border = {60, 40, 100, 255},
+        .panel_text = {230, 255, 250, 255},
+        .panel_text_dim = {120, 180, 170, 255},
+        .button = {30, 24, 52, 255},
+        .button_hover = {45, 35, 78, 255},
+        .button_active = {0, 120, 110, 255},
+        .select = {255, 0, 180, 120},
+        .last_move = {255, 0, 200, 100},
+        .check = {255, 40, 120, 160},
+        .legal_empty = {0, 255, 180, 200},
+        .legal_capture = {255, 60, 160, 200},
+        .hint_from = {0, 200, 255, 160},
+        .hint_to = {255, 100, 220, 180},
+        .white_fill = {220, 255, 250, 255},
+        .white_shade = {140, 220, 210, 255},
+        .black_fill = {255, 60, 180, 255},
+        .black_shade = {180, 20, 120, 255},
+        .outline = {0, 0, 0, 255},
+        .cursor_fill = {200, 255, 240, 255},
+        .cursor_outline = {0, 0, 0, 255},
+    },
+    {
+        .name = "Forest",
+        .window_bg = {18, 28, 20, 255},
+        .board_light = {186, 210, 168, 255},
+        .board_dark = {72, 118, 72, 255},
+        .panel_bg = {24, 38, 28, 255},
+        .panel_header = {34, 54, 38, 255},
+        .panel_accent = {160, 220, 120, 255},
+        .panel_border = {60, 90, 65, 255},
+        .panel_text = {235, 245, 225, 255},
+        .panel_text_dim = {140, 170, 130, 255},
+        .button = {40, 62, 46, 255},
+        .button_hover = {55, 82, 62, 255},
+        .button_active = {80, 120, 88, 255},
+        .select = {255, 240, 100, 120},
+        .last_move = {220, 255, 140, 110},
+        .check = {220, 80, 60, 150},
+        .legal_empty = {100, 200, 80, 200},
+        .legal_capture = {200, 100, 60, 200},
+        .hint_from = {140, 220, 100, 150},
+        .hint_to = {200, 255, 120, 170},
+        .white_fill = {240, 248, 230, 255},
+        .white_shade = {190, 210, 170, 255},
+        .black_fill = {45, 70, 48, 255},
+        .black_shade = {28, 45, 30, 255},
+        .outline = {20, 35, 22, 255},
+        .cursor_fill = {235, 245, 220, 255},
+        .cursor_outline = {20, 35, 22, 255},
+    },
+    {
+        .name = "Ocean",
+        .window_bg = {12, 20, 32, 255},
+        .board_light = {170, 205, 230, 255},
+        .board_dark = {52, 98, 140, 255},
+        .panel_bg = {18, 30, 48, 255},
+        .panel_header = {26, 42, 64, 255},
+        .panel_accent = {100, 200, 255, 255},
+        .panel_border = {50, 80, 110, 255},
+        .panel_text = {230, 242, 255, 255},
+        .panel_text_dim = {130, 165, 195, 255},
+        .button = {32, 50, 72, 255},
+        .button_hover = {48, 72, 100, 255},
+        .button_active = {70, 120, 170, 255},
+        .select = {255, 230, 120, 120},
+        .last_move = {255, 220, 100, 110},
+        .check = {255, 90, 90, 150},
+        .legal_empty = {80, 200, 255, 200},
+        .legal_capture = {255, 120, 90, 200},
+        .hint_from = {80, 180, 255, 160},
+        .hint_to = {120, 255, 220, 180},
+        .white_fill = {235, 245, 255, 255},
+        .white_shade = {180, 205, 230, 255},
+        .black_fill = {40, 65, 95, 255},
+        .black_shade = {25, 42, 65, 255},
+        .outline = {15, 25, 40, 255},
+        .cursor_fill = {230, 242, 255, 255},
+        .cursor_outline = {15, 25, 40, 255},
+    },
+    {
+        .name = "Candy",
+        .window_bg = {40, 28, 48, 255},
+        .board_light = {255, 210, 230, 255},
+        .board_dark = {200, 140, 200, 255},
+        .panel_bg = {52, 36, 58, 255},
+        .panel_header = {68, 48, 74, 255},
+        .panel_accent = {255, 150, 200, 255},
+        .panel_border = {120, 80, 130, 255},
+        .panel_text = {255, 245, 252, 255},
+        .panel_text_dim = {200, 160, 210, 255},
+        .button = {78, 52, 88, 255},
+        .button_hover = {100, 68, 112, 255},
+        .button_active = {255, 120, 180, 255},
+        .select = {255, 255, 120, 130},
+        .last_move = {255, 200, 255, 120},
+        .check = {255, 80, 140, 160},
+        .legal_empty = {160, 255, 180, 210},
+        .legal_capture = {255, 100, 150, 210},
+        .hint_from = {180, 220, 255, 160},
+        .hint_to = {255, 180, 220, 180},
+        .white_fill = {255, 245, 250, 255},
+        .white_shade = {240, 200, 220, 255},
+        .black_fill = {120, 80, 150, 255},
+        .black_shade = {80, 50, 110, 255},
+        .outline = {50, 30, 60, 255},
+        .cursor_fill = {255, 240, 250, 255},
+        .cursor_outline = {50, 30, 60, 255},
+    },
+};
+
+#define THEME_COUNT ((int)(sizeof(THEMES) / sizeof(THEMES[0])))
+
+static int s_theme_index = 0;
+
+void theme_init(void) {
+    s_theme_index = 0;
+}
+
+void theme_cycle(void) {
+    s_theme_index = (s_theme_index + 1) % THEME_COUNT;
+}
+
+const Theme *theme_current(void) {
+    return &THEMES[s_theme_index];
+}
+
+const char *theme_name(void) {
+    return THEMES[s_theme_index].name;
+}
